@@ -25,9 +25,9 @@ def Home(req,c_slug=None):
     return render(req,'index.html',{"product":product,"cat":c_page})
 
 def Details(req,id):
-    data=Product.objects.get(id=id)
+    data=get_object_or_404(Product,id=id)
     return render(req,"details.html",{'data':data})
 
 def Wishlist(req,id):
-    data=Product.objects.get(id=id)
+    data=get_object_or_404(Product,id=id)
     return render(req,"wishlist.html",{'data':data})
